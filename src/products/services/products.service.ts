@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { ConflictException } from 'src/exceptions/domain/conflict.exception';
+import { NotFoundException } from 'src/exceptions/domain/not-found.exception';
 import { Repository } from 'typeorm';
-import { ProductEntity } from '../entities/product.entity';
-import { Product } from '../models/product.model';
 import { CreateProductDto } from '../dtos/create-product.dto';
-import { UpdateProductDto } from '../dtos/update-product.dto';
 import { PartialUpdateProductDto } from '../dtos/partial-update-product.dto';
 import { ProductResponseDto } from '../dtos/product-response.dto';
-import { NotFoundException } from 'src/exceptions/domain/not-found.exception';
-import { ConflictException } from 'src/exceptions/domain/conflict.exception';
+import { UpdateProductDto } from '../dtos/update-product.dto';
+import { ProductEntity } from '../entities/product.entity';
+import { Product } from '../models/product.model';
 
 @Injectable()
 export class ProductsService {
@@ -17,9 +17,6 @@ export class ProductsService {
     private readonly productRepository: Repository<ProductEntity>,
   ) {}
 
-  /**
-   * Obtener todos los productos (enfoque funcional)
-   */
   async findAll(): Promise<ProductResponseDto[]> {
     const entities = await this.productRepository.find();
 
@@ -28,9 +25,6 @@ export class ProductsService {
       .map(product => product.toResponseDto());
   }
 
-  /**
-   * Obtener un producto por ID
-   */
   async findOne(id: number): Promise<ProductResponseDto> {
     const entity = await this.productRepository.findOne({ where: { id } });
 
@@ -41,11 +35,7 @@ export class ProductsService {
     return Product.fromEntity(entity).toResponseDto();
   }
 
-  /**
-   * Crear producto
-   */
   async create(dto: CreateProductDto): Promise<ProductResponseDto> {
-    // Validar que no exista un producto con el mismo nombre
     const existingProduct = await this.productRepository.findOne({
       where: { name: dto.name },
     });
@@ -63,9 +53,6 @@ export class ProductsService {
     return Product.fromEntity(saved).toResponseDto();
   }
 
-  /**
-   * Actualizar producto completo (PUT)
-   */
   async update(id: number, dto: UpdateProductDto): Promise<ProductResponseDto> {
     const entity = await this.productRepository.findOne({ where: { id } });
 
@@ -73,7 +60,6 @@ export class ProductsService {
       throw new NotFoundException(`Producto no encontrado con ID: ${id}`);
     }
 
-    // Si cambió el nombre, validar que no exista otro con ese nombre
     if (dto.name && dto.name !== entity.name) {
       const existingProduct = await this.productRepository.findOne({
         where: { name: dto.name },
@@ -95,9 +81,6 @@ export class ProductsService {
     return Product.fromEntity(saved).toResponseDto();
   }
 
-  /**
-   * Actualizar parcialmente (PATCH)
-   */
   async partialUpdate(id: number, dto: PartialUpdateProductDto): Promise<ProductResponseDto> {
     const entity = await this.productRepository.findOne({ where: { id } });
 
@@ -105,7 +88,6 @@ export class ProductsService {
       throw new NotFoundException(`Producto no encontrado con ID: ${id}`);
     }
 
-    // Si cambió el nombre, validar que no exista otro con ese nombre
     if (dto.name && dto.name !== entity.name) {
       const existingProduct = await this.productRepository.findOne({
         where: { name: dto.name },
@@ -127,9 +109,6 @@ export class ProductsService {
     return Product.fromEntity(saved).toResponseDto();
   }
 
-  /**
-   * Eliminar producto
-   */
   async delete(id: number): Promise<{ message: string }> {
     const entity = await this.productRepository.findOne({ where: { id } });
 

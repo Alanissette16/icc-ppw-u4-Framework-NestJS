@@ -1,8 +1,8 @@
-import { UserEntity } from '../entities/user.entity';
 import { CreateUserDto } from '../dtos/create-user.dto';
-import { UpdateUserDto } from '../dtos/update-user.dto';
 import { PartialUptadeUserDto } from '../dtos/partial-update-user.dto';
+import { UpdateUserDto } from '../dtos/update-user.dto';
 import { UserResponseDto } from '../dtos/user-response.dto';
+import { UserEntity } from '../entities/user.entity';
 
 export class User {
   constructor(
@@ -26,7 +26,6 @@ export class User {
     }
   }
 
-  // ==================== FACTORY METHODS ====================
   static fromDto(dto: CreateUserDto): User {
   return new User(0, dto.name, dto.email, dto.password, new Date());
 }
@@ -60,8 +59,6 @@ toResponseDto(): UserResponseDto {
       createdAt: this.createdAt.toISOString(),
     };
   }
-
-  // =================================
 
   update(dto: UpdateUserDto): User {
     this.name = dto.name;

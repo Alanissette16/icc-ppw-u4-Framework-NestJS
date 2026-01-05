@@ -1,11 +1,9 @@
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { StatusModule } from './status/status.module';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
-import { UsersModule } from './users/users.module';
 import { ProductsModule } from './products/products.module';
+import { StatusModule } from './status/status.module';
+import { UsersModule } from './users/users.module';
 
 
 @Module({
@@ -18,8 +16,8 @@ import { ProductsModule } from './products/products.module';
       password: 'ups123',
       database: 'devdb-nest',
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
-      synchronize: true, // Solo para desarrollo
-      logging: true,     // Muestra SQL en consola
+      synchronize: true,
+      logging: true,
     }),
     StatusModule,
     AuthModule,

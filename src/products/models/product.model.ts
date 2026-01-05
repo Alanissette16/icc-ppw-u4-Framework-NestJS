@@ -1,7 +1,7 @@
 import { CreateProductDto } from '../dtos/create-product.dto';
-import { UpdateProductDto } from '../dtos/update-product.dto';
 import { PartialUpdateProductDto } from '../dtos/partial-update-product.dto';
 import { ProductResponseDto } from '../dtos/product-response.dto';
+import { UpdateProductDto } from '../dtos/update-product.dto';
 
 export class Product {
   constructor(
@@ -29,12 +29,9 @@ export class Product {
     }
   }
 
-  // ==================== FACTORY METHODS ====================
-
- 
   static fromDto(dto: CreateProductDto): Product {
     return new Product(
-      0, // El ID se asigna en BD
+      0,
       dto.name,
       dto.description || '',
       dto.price,
