@@ -1,5 +1,8 @@
+import { IsString, IsEmail, IsNotEmpty, MinLength, MaxLength } from 'class-validator';
+
 export class UserResponseDto {
-    id: string;
+    id: number;
+    name: string;
     email: string;
-    password: string;
+    createdAt: string;
 }
